@@ -366,8 +366,13 @@ def get_spreadsheet(force: bool = False) -> gspread.Spreadsheet:
         return ss["spreadsheet"]
     info = dict(get_secret_table("gcp_service_account"))
     sheet_id = get_secret("SHEET_ID")
-    if not info or not sheet_id:
-        raise SheetError("gcp_service_account or SHEET_ID is missing.")
+    if not sheet_id:
+        raise SheetError("SHEET_ID is missing or empty in Secrets.")
+    if not info:
+        raise SheetError("[gcp_service_account] table is missing in Secrets.")
+    absent = [k for k in GCP_REQUIRED_KEYS if not info.get(k)]
+    if absent:
+        raise SheetError("[gcp_service_account] is missing fields: " + ", ".join(absent))
     if isinstance(info.get("private_key"), str):
         info["private_key"] = info["private_key"].replace("\\n", "\n")
     creds = ServiceAccountCredentials.from_service_account_info(info, scopes=SHEETS_SCOPES)
