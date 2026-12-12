@@ -239,6 +239,8 @@ def neutralize(text: str) -> str:
 
 def friendly_error(exc: Exception) -> str:
     """Short, secret-free error description."""
+    if isinstance(exc, SheetError):
+        return str(exc)
     if isinstance(exc, gspread.exceptions.SpreadsheetNotFound):
         return "Sheet not found. Check SHEET_ID and share the Sheet with the service account (Editor)."
     if isinstance(exc, gspread.exceptions.APIError):
