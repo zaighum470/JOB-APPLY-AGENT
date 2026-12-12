@@ -1038,7 +1038,7 @@ def render_sidebar() -> None:
     with st.sidebar:
         st.header(f"📨 {APP_NAME}")
         st.subheader("Dashboard")
-        ss["daily_cap"] = int(st.number_input("Daily send cap", 1, HARD_MAX_DAILY_CAP, key="daily_cap"))
+        st.number_input("Daily send cap", 1, HARD_MAX_DAILY_CAP, key="daily_cap")
         if "sheet_error" in ss:
             st.error(f"Sheet unavailable: {ss['sheet_error']}")
         log = ss.get("log")
@@ -1118,7 +1118,6 @@ def render_card(card: dict[str, Any]) -> None:
             default = choose_resume(job["role_category"], resumes) or options[0]
             st.selectbox("Resume", options, index=options.index(default), key=f"res_{cid}",
                          help="Chosen by code from the role category; override if needed.")
-            ss.setdefault(f"res_{cid}", default)
         else:
             st.error("No resume uploaded. Sending is blocked until you upload one in the sidebar.")
         c1, c2, c3, c4 = st.columns(4)
